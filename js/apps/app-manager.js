@@ -39,6 +39,51 @@ function loadBackupApp(done) {
     s.onload = done; s.onerror = done;
     document.body.appendChild(s);
 }
+/* 音乐模块源码：首屏空闲时预取并保存在内存，打开音乐时直接使用，不再每次 no-store 重新下载 */
+let __musicSourcesPromise = null;
+function musicThemeIsLight() { try { return localStorage.getItem('wmc_music_theme') === 'light'; } catch (_) { return false; } }
+function prefetchMusicSources() {
+    if (__musicSourcesPromise) return __musicSourcesPromise;
+    const required = ['js/apps/music-markup.js', 'css/music.css', 'css/music-light.css', 'js/apps/music.js', 'js/apps/music-api.js'];
+    __musicSourcesPromise = Promise.all(required.map(async path => {
+        const response = await fetch(path);
+        if (!response.ok) throw new Error('加载 ' + path + ' 失败 (HTTP ' + response.status + ')');
+        return [path, await response.text()];
+    })).then(Object.fromEntries).catch(err => { __musicSourcesPromise = null; throw err; });
+    return __musicSourcesPromise;
+}
+window.prefetchMusicSources = prefetchMusicSources;
+(function scheduleMusicPrefetch() {
+    const run = () => prefetchMusicSources().catch(() => {});
+    const later = () => (window.requestIdleCallback ? requestIdleCallback(run, { timeout: 6000 }) : setTimeout(run, 2500));
+    if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+})();
+/* 音乐黑白主题切换按钮：放在顶部「刷新」旁边，选择会被记住 */
+const WMC_MUSIC_THEME_TOGGLE = `(function(){
+  var KEY='wmc_music_theme', root=document.documentElement;
+  function isLight(){return root.classList.contains('wmc-light');}
+  function paint(btn){
+    var light=isLight();
+    btn.innerHTML='<i class="'+(light?'ri-moon-line':'ri-sun-line')+'"></i><span>'+(light?'黑色':'白色')+'</span>';
+    btn.setAttribute('aria-label',light?'切换到黑色风格':'切换到白色风格');
+    btn.title=btn.getAttribute('aria-label');
+  }
+  function apply(light){
+    root.classList.toggle('wmc-light',light);
+    try{localStorage.setItem(KEY,light?'light':'dark')}catch(_){}
+    try{var f=window.frameElement;if(f)f.style.background=light?'#f5f5f7':'#0a0b0e';parent.document.documentElement.classList.toggle('wmc-music-light',light)}catch(_){}
+    var b=document.getElementById('wmcThemeToggle'); if(b)paint(b);
+  }
+  function mount(){
+    var bar=document.querySelector('.top-nav-right'); if(!bar||document.getElementById('wmcThemeToggle'))return;
+    var btn=document.createElement('button');
+    btn.type='button';btn.id='wmcThemeToggle';btn.className='btn-action-ghost wmc-theme-toggle';
+    btn.addEventListener('click',function(){apply(!isLight())});
+    bar.insertBefore(btn,bar.firstChild); paint(btn);
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
+  window.WhateverMusicTheme={apply:apply,isLight:isLight};
+})();`;
 function openApp(appId) {
     if (window.__activeSylvieApp && appId !== 'p3-app-c') {
         try { window.__activeSylvieApp.destroy(); } catch (_) {}
@@ -168,15 +213,16 @@ function openApp(appId) {
         } else if (appId === 'music') {
             win.classList.add('noir-mode');
             const musicLoadSerial=window.__whateverMusicLoadId;
+            // 立即显示音乐窗口和轻量加载层，不再让用户对着桌面干等
+            home.classList.add('scaled');
+            win.classList.add('active');
+            document.documentElement.classList.toggle('wmc-music-light', musicThemeIsLight());
+            if (!contentArea.querySelector('iframe')) {
+                contentArea.innerHTML = '<div class="wmc-music-boot"><i></i><span>音乐加载中</span></div>';
+            }
             (async function () {
-                const required=['js/apps/music-markup.js','css/music.css','js/apps/music.js','js/apps/music-api.js'];
-                const entries=await Promise.all(required.map(async path=>{
-                    const response=await fetch(path,{cache:'no-store'});
-                    if(!response.ok) throw new Error('加载 '+path+' 失败 (HTTP '+response.status+')');
-                    return [path,await response.text()];
-                }));
+                const files=await prefetchMusicSources();
                 if(musicLoadSerial!==window.__whateverMusicLoadId) return;
-                const files=Object.fromEntries(entries);
                 const prefix='window.WHATEVER_MUSIC_MARKUP = ';
                 const source=files['js/apps/music-markup.js'].trim();
                 if(!source.startsWith(prefix)||!source.endsWith(';')) throw new Error('音乐页面模板格式不匹配');
@@ -188,22 +234,23 @@ function openApp(appId) {
                 const srcdoc='<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">'+
                     '<meta name="viewport" content="width=device-width,initial-scale=1">'+
                     '<meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">'+
-                    '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css">'+
+                    '<link rel="stylesheet" href="'+new URL('assets/vendor/remixicon/remixicon.css',location.href).href+'">'+
                     '<style>'+escapeStyle(css)+'</style>'+
-                    '<style>.music-lyric-edit-trigger,#musicLyricEditor{display:none!important}</style></head><body>'+markup+
+                    '<style id="wmcMusicLightCss">'+escapeStyle(files['css/music-light.css'])+'</style>'+
+                    '<style>.music-lyric-edit-trigger,#musicLyricEditor{display:none!important}</style>'+
+                    '<script>try{if(localStorage.getItem("wmc_music_theme")==="light")document.documentElement.classList.add("wmc-light")}catch(_){}</'+'script></head><body>'+markup+
                     '<script>'+escapeScript(files['js/apps/music.js'])+'</'+'script>'+
                     '<script>'+escapeScript(files['js/apps/music-api.js'])+'</'+'script>'+
                     '<script>'+escapeScript(WMC_MUSIC_UI_EXTENSION)+'</'+'script>'+
                     '<script>function exitMusicApp(){try{parent.closeApp()}catch(_){history.back()}}</'+'script>'+ 
+                    '<script>'+escapeScript(WMC_MUSIC_THEME_TOGGLE)+'</'+'script>'+
                     '</body></html>';
                 const iframe=document.createElement('iframe');
                 iframe.title='音乐';iframe.allow='autoplay; clipboard-write';
-                iframe.style.cssText='display:block;width:100%;height:100%;border:0;background:#0a0b0e';
+                iframe.style.cssText='display:block;width:100%;height:100%;border:0;background:'+(musicThemeIsLight()?'#f5f5f7':'#0a0b0e');
                 window.__whateverMusicFrame=iframe;
                 iframe.srcdoc=srcdoc;
                 contentArea.replaceChildren(iframe);
-                home.classList.add('scaled');
-                win.classList.add('active');
             })().catch(error=>{
                 if(musicLoadSerial!==window.__whateverMusicLoadId) return;
                 const musicProblem=String(error&&error.message||error);

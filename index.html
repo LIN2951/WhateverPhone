@@ -233,7 +233,16 @@
                 setAppHeight();
                 syncWallpaper();
                 var pc = document.getElementById('phoneContainer');
-                var observer = new MutationObserver(syncWallpaper);
+                // 性能：不要在 DOM 变动的同时强制计算样式（打开应用时会卡住半秒），合并后在空闲时再同步
+                var syncQueued = false;
+                function queueSync() {
+                    if (syncQueued) return;
+                    syncQueued = true;
+                    var run = function () { syncQueued = false; syncWallpaper(); };
+                    if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 600 });
+                    else setTimeout(run, 200);
+                }
+                var observer = new MutationObserver(queueSync);
                 if (pc) {
                     observer.observe(pc, { attributes: true, attributeFilter: ['style', 'class'] });
                 }
@@ -282,6 +291,11 @@
     <link rel="stylesheet" href="css/sylvie.css">
     <!-- 如果没有用到或本地没有 sylvie-interactions.css，可删除下面这一行 -->
     <link rel="stylesheet" href="css/sylvie-interactions.css">
+    <!-- 流畅度优化：放在最后，覆盖前面的动画设置 -->
+    <link rel="stylesheet" href="css/perf.css">
+    <!-- 装饰字体改为不阻塞加载：Google 字体在国内很慢，原来的 @import 会卡住整个页面渲染 -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap">
 
     <!-- 去掉后端后如无其它模块用到 Supabase，可保持注释；若云备份等功能用到请取消注释 -->
     <!-- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script> -->
@@ -413,6 +427,10 @@
     <script src="js/apps/sylvie.js"></script>
     <script src="js/apps/app-manager.js"></script>
     <script src="js/main.js"></script>
+    <!-- 侧滑返回 / 返回键：返回上一级 -->
+    <script src="js/nav-back.js"></script>
+    <!-- APK 专用：后台播放、通知（网页里自动跳过） -->
+    <script src="js/native-bridge.js" defer></script>
 
     <!-- 如果后端更新接口已去掉、且不需要更新检查，可删掉下面这行 -->
     <script src="js/update-manager.js" defer></script>

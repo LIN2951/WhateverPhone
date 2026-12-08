@@ -1,5 +1,4 @@
 /* 世界 · 由 世界.html 拆分而来，所有选择器限定在 .world-host 内 */
-@import url('https://fonts.googleapis.com/css2?family=Italiana&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
 .world-host { position: relative; width: 100%; height: 100%; overflow: hidden; }
 .world-host button, .world-host span, .world-host p, .world-host h1, .world-host h2, .world-host h3, .world-host label, .world-host input { color: inherit; font-family: inherit; }
 .world-host {

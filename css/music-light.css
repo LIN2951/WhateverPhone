@@ -1,0 +1,844 @@
+/* 自动生成：python3 tools/gen-music-light.py —— 请勿手改，手动微调写在文件末尾的 extra 里 */
+html.wmc-light {
+  --bg-night: #f1f2f5;
+  --surface-night: rgba(231, 232, 237, 0.92);
+  --surface-card: rgba(223, 224, 231, 0.92);
+  --surface-hover: rgba(214, 215, 224, 0.92);
+  --border-subtle: rgba(0, 0, 0, 0.092);
+  --border-faint: rgba(0, 0, 0, 0.046);
+  --text-main: #141519;
+  --text-muted: #787a84;
+  --text-faint: #a7a9b1;
+  --accent-glow: #d0d1db;
+}
+html.wmc-light body::before {
+  background: rgba(241, 242, 245, 0.62);
+}
+html.wmc-light .search-capsule, html.wmc-light .page-switch-dock, html.wmc-light .now-playing-capsule, html.wmc-light .dock-vinyl-avatar, html.wmc-light .queue-panel {
+  background: rgba(0, 0, 0, 0.046);
+  border: 1px solid rgba(0, 0, 0, 0.161);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22),
+                inset 0 -1px 0 rgba(255, 255, 255, 0.05),
+                0 8px 32px rgba(0, 0, 0, 0.126);
+}
+html.wmc-light .page-switch-dock, html.wmc-light .now-playing-capsule, html.wmc-light .dock-vinyl-avatar {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.069), rgba(0, 0, 0, 0.0) 60%),
+                rgba(235, 236, 241, 0.755);
+}
+html.wmc-light .top-navbar {
+  background: rgba(241, 242, 245, 0.755);
+}
+html.wmc-light .nav-logo {
+  color: #000000;
+}
+html.wmc-light .btn-action-ghost {
+  background: rgba(231, 232, 237, 0.89);
+}
+html.wmc-light .btn-action-ghost:hover {
+  background: rgba(223, 224, 231, 0.92);
+}
+html.wmc-light .vinyl-slot {
+  background: rgba(231, 232, 237, 0.755);
+  border: 1px solid rgba(0, 0, 0, 0.069);
+}
+html.wmc-light .vinyl-slot:hover {
+  background: rgba(223, 224, 231, 0.92);
+  border-color: rgba(0, 0, 0, 0.138);
+}
+html.wmc-light .page-switch-dock {
+  border-top: 1px solid rgba(0, 0, 0, 0.161);
+}
+html.wmc-light .dock-page-btn {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .dock-page-btn.active {
+  color: #000000;
+  background: rgba(0, 0, 0, 0.161);
+}
+html.wmc-light .playing-vinyl-disc {
+  background: radial-gradient(circle, #d7d8dd 0%, #eeeff2 75%);
+  border: 1px solid rgba(0, 0, 0, 0.092);
+}
+html.wmc-light .playing-vinyl-disc::before {
+  border: 1px solid rgba(0, 0, 0, 0.046);
+  box-shadow: inset 0 0 0 6px rgba(21, 22, 26, 0.45),
+        inset 0 0 0 7px rgba(255, 255, 255, 0.03),
+        inset 0 0 0 14px rgba(19, 20, 23, 0.45);
+}
+html.wmc-light .playing-vinyl-art {
+  border: 2px solid #ffffff;
+}
+html.wmc-light .playing-ctrl-btn {
+  background: rgba(0, 0, 0, 0.092);
+}
+html.wmc-light .playing-ctrl-btn:hover {
+  background: rgba(0, 0, 0, 0.138);
+}
+html.wmc-light .vinyl-disc {
+  background: radial-gradient(circle, transparent 0 36%, rgba(0, 0, 0, 0.046) 36.4%, transparent 37.2%),
+                radial-gradient(circle, transparent 0 62%, rgba(0, 0, 0, 0.034) 62.4%, transparent 63%),
+                repeating-radial-gradient(circle, #e8e9ed 0 1.5px, #e0e1e6 1.5px 3px),
+                #eaebee;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.03),
+                0 0 0 5px rgba(0, 0, 0, 0.27),
+                0 16px 40px rgba(0, 0, 0, 0.248),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+                inset 0 0 28px rgba(0, 0, 0, 0.36);
+}
+html.wmc-light .vinyl-disc::before, html.wmc-light .vinyl-disc::after {
+  color: rgba(0, 0, 0, 0.23);
+}
+html.wmc-light .disc-engrave {
+  color: rgba(0, 0, 0, 0.78);
+}
+html.wmc-light .vinyl-center-art {
+  box-shadow: 0 0 0 3px rgba(11, 12, 15, 0.45),
+                0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+html.wmc-light .vinyl-hole {
+  background: radial-gradient(circle at 35% 35%, #0d0d0d, #6d6f75 60%, #afb0b5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.27);
+}
+html.wmc-light .hero-disc-sheen {
+  background: conic-gradient(
+                from 20deg,
+                transparent 0deg,
+                rgba(0, 0, 0, 0.103) 25deg,
+                transparent 55deg,
+                transparent 180deg,
+                rgba(0, 0, 0, 0.081) 205deg,
+                transparent 235deg,
+                transparent 360deg
+            );
+}
+html.wmc-light .hero-note {
+  color: rgba(0, 0, 0, 0.85);
+}
+html.wmc-light .collage-frame {
+  background: #000000;
+  border: 1px solid rgba(0, 0, 0, 0.98);
+  box-shadow: 0 13px 30px rgba(0, 0, 0, 0.126),
+                0 3px 8px rgba(0, 0, 0, 0.054);
+}
+html.wmc-light .collage-frame::before {
+  border: 1.5px solid rgba(0, 0, 0, 0.96);
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.054);
+}
+html.wmc-light .collage-photo-wrap {
+  background: #101013;
+}
+html.wmc-light .collage-tag {
+  color: rgba(228, 229, 235, 0.62);
+}
+html.wmc-light .collage-song-title {
+  color: #e5e6eb;
+}
+html.wmc-light .hero-lyric-line {
+  color: rgba(228, 229, 235, 0.593);
+}
+html.wmc-light .collage-floating-pill {
+  background: rgba(231, 232, 237, 0.92);
+}
+html.wmc-light .search-input::placeholder {
+  color: rgba(20, 21, 25, 0.5);
+}
+html.wmc-light .search-input {
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.113);
+}
+html.wmc-light .search-capsule.on-light {
+  border-color: rgba(255, 255, 255, 0.242);
+}
+html.wmc-light .search-capsule.on-light i {
+  color: rgba(228, 229, 235, 0.92);
+}
+html.wmc-light .search-capsule.on-light .search-input {
+  color: #e5e6eb;
+}
+html.wmc-light .search-capsule.on-light .search-input::placeholder {
+  color: rgba(228, 229, 235, 0.755);
+}
+html.wmc-light .track-card {
+  background: rgba(231, 232, 237, 0.755);
+}
+html.wmc-light .track-card:hover {
+  background: rgba(223, 224, 231, 0.92);
+}
+html.wmc-light .track-thumb {
+  background: rgba(223, 224, 231, 0.89);
+}
+html.wmc-light .profile-avatar-ring {
+  background: conic-gradient(from 210deg, rgba(217, 154, 165, 0.9), rgba(0, 0, 0, 0.207), rgba(217, 154, 165, 0.9));
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.203),
+                0 0 40px rgba(217, 154, 165, 0.18);
+}
+html.wmc-light .profile-avatar {
+  border: 3px solid #edeef2;
+}
+html.wmc-light .profile-name {
+  color: #000000;
+}
+html.wmc-light .profile-name:hover {
+  background: rgba(0, 0, 0, 0.069);
+}
+html.wmc-light .profile-name.editing {
+  background: rgba(0, 0, 0, 0.115);
+}
+html.wmc-light .profile-name-edit {
+  color: rgba(0, 0, 0, 0.46);
+}
+html.wmc-light .profile-name-edit:hover {
+  color: #000000;
+}
+html.wmc-light .profile-stats {
+  color: rgba(0, 0, 0, 0.55);
+}
+html.wmc-light .profile-stats b {
+  color: #000000;
+}
+html.wmc-light .profile-stats i {
+  background: rgba(0, 0, 0, 0.23);
+}
+html.wmc-light .shelf-frame {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.057), rgba(0, 0, 0, 0.0) 40%),
+                rgba(235, 236, 241, 0.755);
+  border: 1px solid rgba(0, 0, 0, 0.092);
+}
+html.wmc-light .shelf-slot::after {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.207), rgba(0, 0, 0, 0.069) 45%, rgba(255, 255, 255, 0.62));
+  box-shadow: 0 10px 16px rgba(0, 0, 0, 0.158);
+}
+html.wmc-light .shelf-disc {
+  background: radial-gradient(circle, transparent 0 36%, rgba(0, 0, 0, 0.057) 36.6%, transparent 38%),
+                repeating-radial-gradient(circle, #e8e9ed 0 1.5px, #e0e1e6 1.5px 3px),
+                #eaebee;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.225),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+html.wmc-light .shelf-disc img {
+  box-shadow: 0 0 0 2px rgba(11, 12, 15, 0.45);
+}
+html.wmc-light .shelf-sleeve {
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.203);
+}
+html.wmc-light .shelf-sleeve::after {
+  background: linear-gradient(115deg, rgba(0, 0, 0, 0.207), transparent 35%),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.418), transparent 8%);
+}
+html.wmc-light .shelf-fav {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.27));
+}
+html.wmc-light .shelf-empty {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .drawer-player {
+  background: #f1f2f5;
+}
+html.wmc-light .drawer-backdrop::after {
+  background: radial-gradient(ellipse at 50% 30%, rgba(241, 242, 245, 0.35), rgba(241, 242, 245, 0.92) 70%),
+                linear-gradient(180deg, rgba(241, 242, 245, 0.485), rgba(241, 242, 245, 0.92));
+}
+html.wmc-light .drawer-head-title {
+  color: rgba(0, 0, 0, 0.55);
+}
+html.wmc-light .drawer-close-btn {
+  background: rgba(0, 0, 0, 0.092);
+  border: 1px solid rgba(0, 0, 0, 0.138);
+}
+html.wmc-light .drawer-close-btn:hover {
+  background: rgba(0, 0, 0, 0.161);
+}
+html.wmc-light .drawer-disc-stage {
+  background: radial-gradient(circle, transparent 0 36%, rgba(0, 0, 0, 0.046) 36.4%, transparent 37.2%),
+                radial-gradient(circle, transparent 0 62%, rgba(0, 0, 0, 0.034) 62.4%, transparent 63%),
+                repeating-radial-gradient(circle, #e8e9ed 0 1.5px, #e0e1e6 1.5px 3px),
+                #eaebee;
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.03),
+                0 0 0 7px rgba(0, 0, 0, 0.27),
+                0 22px 54px rgba(0, 0, 0, 0.27),
+                inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+                inset 0 0 36px rgba(0, 0, 0, 0.36);
+}
+html.wmc-light .drawer-disc-art {
+  box-shadow: 0 0 0 3px rgba(11, 12, 15, 0.45),
+                0 0 0 4px rgba(255, 255, 255, 0.08);
+}
+html.wmc-light .disc-spindle {
+  background: radial-gradient(circle at 35% 35%, #0d0d0d, #6d6f75 60%, #afb0b5);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.27);
+}
+html.wmc-light .disc-sheen {
+  background: conic-gradient(
+                from 20deg,
+                transparent 0deg,
+                rgba(0, 0, 0, 0.103) 25deg,
+                transparent 55deg,
+                transparent 180deg,
+                rgba(0, 0, 0, 0.081) 205deg,
+                transparent 235deg,
+                transparent 360deg
+            );
+}
+html.wmc-light .tonearm {
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.225));
+}
+html.wmc-light .tonearm-weight {
+  background: linear-gradient(180deg, #999ba2, #cdced3);
+}
+html.wmc-light .tonearm-rod {
+  background: linear-gradient(90deg, #696b72, #0a0b0e 45%, #5b5d64);
+}
+html.wmc-light .tonearm-head {
+  background: linear-gradient(180deg, #212226, #8a8c92);
+}
+html.wmc-light .tonearm-base {
+  background: radial-gradient(circle at 35% 30%, #111216, #5c5e65 45%, #acaeb4 80%);
+  box-shadow: inset 0 0 0 5px rgba(0, 0, 0, 0.081);
+}
+html.wmc-light .tonearm-base::after {
+  background: #cfd0d5;
+}
+html.wmc-light .lyric-line {
+  color: rgba(0, 0, 0, 0.368);
+}
+html.wmc-light .lyric-line:hover {
+  color: rgba(0, 0, 0, 0.55);
+}
+html.wmc-light .lyric-line.active {
+  color: #000000;
+}
+html.wmc-light .lyric-tip {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .drawer-song-name {
+  color: #000000;
+}
+html.wmc-light .drawer-artist {
+  color: rgba(0, 0, 0, 0.55);
+}
+html.wmc-light .drawer-action-btn {
+  border: 1px solid rgba(0, 0, 0, 0.138);
+  background: rgba(0, 0, 0, 0.069);
+  color: rgba(0, 0, 0, 0.8);
+}
+html.wmc-light .drawer-action-btn:hover, html.wmc-light .drawer-action-btn.active {
+  background: rgba(0, 0, 0, 0.184);
+  color: #000000;
+}
+html.wmc-light .drawer-slider {
+  background: rgba(0, 0, 0, 0.161);
+}
+html.wmc-light .drawer-slider-fill {
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.7), #000000);
+}
+html.wmc-light .drawer-slider-fill::after {
+  background: #000000;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.15),
+                0 2px 6px rgba(0, 0, 0, 0.18);
+}
+html.wmc-light .drawer-time-row {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .drawer-ctrl-btn {
+  color: rgba(0, 0, 0, 0.75);
+}
+html.wmc-light .drawer-ctrl-btn:hover {
+  color: #000000;
+}
+html.wmc-light .drawer-play-btn {
+  background: #000000;
+  color: #f1f2f5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+html.wmc-light .comment-mask {
+  background: rgba(255, 255, 255, 0.688);
+}
+html.wmc-light .comment-sheet {
+  background: rgba(230, 231, 237, 0.92);
+  border-top: 1px solid rgba(0, 0, 0, 0.115);
+}
+html.wmc-light .comment-sheet-grip {
+  background: rgba(0, 0, 0, 0.23);
+}
+html.wmc-light .comment-sheet-head {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.069);
+}
+html.wmc-light .comment-sheet-title {
+  color: #000000;
+}
+html.wmc-light .comment-sheet-title span {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .comment-item {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.057);
+}
+html.wmc-light .comment-avatar {
+  background: rgba(0, 0, 0, 0.092);
+}
+html.wmc-light .comment-name {
+  color: rgba(0, 0, 0, 0.7);
+}
+html.wmc-light .comment-like {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .comment-time {
+  color: rgba(0, 0, 0, 0.402);
+}
+html.wmc-light .comment-status {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .comment-retry {
+  border: 1px solid rgba(0, 0, 0, 0.172);
+  background: rgba(0, 0, 0, 0.069);
+  color: #000000;
+}
+html.wmc-light .modal-mask {
+  background: rgba(255, 255, 255, 0.823);
+}
+html.wmc-light .modal-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.092);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.27);
+}
+html.wmc-light .modal-title {
+  color: #000000;
+}
+html.wmc-light .modal-close {
+  background: rgba(0, 0, 0, 0.115);
+  color: #000000;
+}
+html.wmc-light .modal-close:hover {
+  background: rgba(0, 0, 0, 0.207);
+}
+html.wmc-light .modal-message {
+  color: rgba(0, 0, 0, 0.7);
+}
+html.wmc-light .modal-input {
+  background: #ebebeb;
+  border: 1px solid rgba(0, 0, 0, 0.115);
+  color: #000000;
+}
+html.wmc-light .modal-input::placeholder {
+  color: rgba(0, 0, 0, 0.402);
+}
+html.wmc-light .modal-input:focus {
+  border-color: rgba(0, 0, 0, 0.402);
+}
+html.wmc-light .modal-btn-confirm {
+  background: #000000;
+  color: #ffffff;
+}
+html.wmc-light .modal-btn-confirm:hover {
+  background: #151517;
+}
+html.wmc-light .modal-btn-cancel {
+  border: 1px solid rgba(0, 0, 0, 0.85);
+  color: #000000;
+}
+html.wmc-light .modal-btn-cancel:hover {
+  background: rgba(0, 0, 0, 0.115);
+}
+html.wmc-light .modal-btn-confirm:focus-visible, html.wmc-light .modal-btn-cancel:focus-visible, html.wmc-light .modal-close:focus-visible {
+  outline: 2px solid #000000;
+}
+html.wmc-light .login-card {
+  background: rgba(235, 236, 241, 0.823);
+  border: 1px solid rgba(0, 0, 0, 0.115);
+}
+html.wmc-light .login-card-icon {
+  background: #000000;
+  color: #ffffff;
+}
+html.wmc-light .login-card-title {
+  color: #000000;
+}
+html.wmc-light .login-card-desc {
+  color: rgba(0, 0, 0, 0.55);
+}
+html.wmc-light .stamp-wrap {
+  filter: drop-shadow(0 14px 24px rgba(0, 0, 0, 0.203));
+}
+html.wmc-light .stamp-card {
+  background: #181309;
+}
+html.wmc-light .stamp-inner {
+  background: linear-gradient(135deg, #0d0a04, #efe7d8);
+  color: #dfdad4;
+}
+html.wmc-light .stamp-photo {
+  background: #000000;
+}
+html.wmc-light .stamp-sign {
+  color: rgba(223, 218, 212, 0.823);
+}
+html.wmc-light .stamp-stats {
+  color: rgba(223, 218, 212, 0.89);
+}
+html.wmc-light .stamp-stats b {
+  color: #dfdad4;
+}
+html.wmc-light .stamp-btn {
+  background: #e5e6eb;
+  color: #000000;
+}
+html.wmc-light .stamp-btn.ghost {
+  color: #e5e6eb;
+  border: 1px solid rgba(229, 230, 235, 0.755);
+}
+html.wmc-light .bag:nth-child(4n/**/+2) {
+  --bag: #e0e0e4;
+  --bag-top: #ebebee;
+  --ink: #0c0c0e;
+  --handle: #adadb5;
+}
+html.wmc-light .bag:nth-child(4n) {
+  --bag: #100f0b;
+  --bag-top: #25231c;
+  --ink: #d9d9dc;
+  --handle: #413f37;
+}
+html.wmc-light .bag:focus-visible .bag-body {
+  outline: 2px solid #000000;
+}
+html.wmc-light .bag-body {
+  box-shadow: inset 7px 0 0 rgba(0, 0, 0, 0.027),
+                inset -7px 0 0 rgba(0, 0, 0, 0.027),
+                inset 0 -12px 18px rgba(0, 0, 0, 0.036),
+                0 14px 26px rgba(0, 0, 0, 0.18);
+}
+html.wmc-light .bag-body::before, html.wmc-light .bag-body::after {
+  background: rgba(255, 255, 255, 0.552);
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.18);
+}
+html.wmc-light .bag-label {
+  background: #000000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.113);
+}
+html.wmc-light .bag-empty {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .qr-box {
+  background: #000000;
+}
+html.wmc-light .qr-overlay {
+  background: rgba(255, 255, 255, 0.92);
+  color: #000000;
+}
+html.wmc-light .qr-status {
+  color: rgba(0, 0, 0, 0.65);
+}
+html.wmc-light .dock-vinyl-avatar.together {
+  box-shadow: 0 0 0 2px var(--accent-pink),
+                0 0 16px rgba(217, 154, 165, 0.45),
+                0 8px 32px rgba(0, 0, 0, 0.126);
+}
+html.wmc-light .dock-vinyl-avatar:focus-visible {
+  outline: 2px solid #000000;
+}
+html.wmc-light .dock-unread {
+  background: #000000;
+  border: 2px solid #ebecf1;
+}
+html.wmc-light .thought {
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.158));
+}
+html.wmc-light .thought-dot {
+  background: #000000;
+}
+html.wmc-light .thought-cloud {
+  background: #000000;
+  color: #e5e6eb;
+}
+html.wmc-light .chat-panel {
+  background: rgba(245, 245, 247, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.115);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.248);
+}
+html.wmc-light .chat-head::before {
+  background: rgba(0, 0, 0, 0.23);
+}
+html.wmc-light .chat-head-avatar {
+  background: conic-gradient(from 200deg, var(--accent-pink), rgba(0, 0, 0, 0.345), var(--accent-pink));
+}
+html.wmc-light .chat-head-avatar img {
+  border: 2px solid #f5f5f7;
+}
+html.wmc-light .chat-head-name {
+  color: #000000;
+}
+html.wmc-light .chat-head-status {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .chat-system {
+  background: rgba(0, 0, 0, 0.069);
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .chat-msg.them .chat-bubble {
+  background: rgba(0, 0, 0, 0.115);
+  color: #000000;
+}
+html.wmc-light .chat-msg.me .chat-bubble {
+  background: #000000;
+  color: #ffffff;
+}
+html.wmc-light .typing-dots i {
+  background: rgba(0, 0, 0, 0.8);
+}
+html.wmc-light .chat-input {
+  border: 1px solid rgba(0, 0, 0, 0.115);
+  background: #ebebeb;
+  color: #000000;
+}
+html.wmc-light .chat-input::placeholder {
+  color: rgba(0, 0, 0, 0.402);
+}
+html.wmc-light .chat-input:focus {
+  border-color: rgba(0, 0, 0, 0.402);
+}
+html.wmc-light .chat-split {
+  background: #000000;
+}
+html.wmc-light .chat-split button {
+  color: #ffffff;
+}
+html.wmc-light .chat-split button + button {
+  border-left: 1px solid rgba(255, 255, 255, 0.269);
+}
+html.wmc-light .chat-split button:hover, html.wmc-light .chat-split button.active {
+  background: rgba(255, 255, 255, 0.188);
+}
+html.wmc-light .chat-split button:focus-visible {
+  outline: 2px solid #ffffff;
+}
+html.wmc-light .quick-panel {
+  background: #e9e9eb;
+  border: 1px solid rgba(0, 0, 0, 0.115);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.203);
+}
+html.wmc-light .quick-chip {
+  background: rgba(0, 0, 0, 0.115);
+  color: #000000;
+}
+html.wmc-light .quick-chip:hover {
+  background: rgba(0, 0, 0, 0.207);
+}
+html.wmc-light .quick-chip.song {
+  background: #000000;
+  color: #ffffff;
+}
+html.wmc-light .quick-empty {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .quick-chip:focus-visible {
+  outline: 2px solid #000000;
+}
+html.wmc-light .duet:focus-visible .duet-avatar {
+  outline: 2px solid #000000;
+}
+html.wmc-light .duet-avatar {
+  background: conic-gradient(from 200deg, var(--accent-pink), rgba(0, 0, 0, 0.402), var(--accent-pink));
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.203),
+                0 0 18px rgba(217, 154, 165, 0.25);
+}
+html.wmc-light .duet-avatar img {
+  border: 2px solid #edeef2;
+}
+html.wmc-light .duet-name {
+  color: rgba(0, 0, 0, 0.7);
+}
+html.wmc-light .duet-line::before, html.wmc-light .duet-line::after {
+  border-top: 1px dashed rgba(0, 0, 0, 0.287);
+}
+html.wmc-light .duet-bars span {
+  background: #000000;
+}
+html.wmc-light .duet-time {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .duet-bubble {
+  background: #000000;
+  color: #e5e6eb;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.158);
+}
+html.wmc-light .rail-btn {
+  color: rgba(0, 0, 0, 0.75);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.225));
+}
+html.wmc-light .rail-btn:hover {
+  color: #000000;
+}
+html.wmc-light .rail-btn.active {
+  color: #000000;
+}
+html.wmc-light .rail-btn:focus-visible {
+  outline: 2px solid #000000;
+}
+html.wmc-light .duet-input {
+  background: rgba(245, 245, 247, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.115);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.225);
+}
+html.wmc-light .history-mask {
+  background: rgba(255, 255, 255, 0.92);
+}
+html.wmc-light .history-title {
+  color: #000000;
+}
+html.wmc-light .history-title span {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .history-time {
+  color: rgba(0, 0, 0, 0.46);
+}
+html.wmc-light .history-empty {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .queue-panel {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.069), rgba(0, 0, 0, 0.0) 60%),
+                rgba(235, 236, 241, 0.917);
+}
+html.wmc-light .queue-title {
+  color: #000000;
+}
+html.wmc-light .queue-title span {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .queue-item:hover {
+  background: rgba(0, 0, 0, 0.069);
+}
+html.wmc-light .queue-item.active {
+  background: rgba(0, 0, 0, 0.115);
+}
+html.wmc-light .queue-thumb {
+  background: rgba(0, 0, 0, 0.069);
+}
+html.wmc-light .queue-time {
+  color: rgba(0, 0, 0, 0.46);
+}
+html.wmc-light .queue-empty {
+  color: rgba(0, 0, 0, 0.5);
+}
+html.wmc-light .queue-tabs {
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.18));
+}
+html.wmc-light .queue-tab {
+  background: #000000;
+  color: #ffffff;
+}
+html.wmc-light .queue-tab:focus-visible {
+  background: #151517;
+}
+html.wmc-light .queue-tab.pick {
+  color: #e5d4d8;
+}
+html.wmc-light .toast-pill, html.wmc-light .error-pill {
+  color: #000000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.135);
+}
+html.wmc-light .toast-pill.success {
+  background: #0b0b0d;
+  color: #e5e6eb;
+}
+html.wmc-light .music-back-btn {
+  border: 1px solid rgba(0, 0, 0, 0.127);
+  background: rgba(0, 0, 0, 0.052);
+  color: #000000;
+}
+html.wmc-light .music-back-btn:hover {
+  background: rgba(0, 0, 0, 0.138);
+}
+html.wmc-light .hero-lyric-line {
+  color: var(--music-lyric-inactive, #e4e5eb);
+}
+html.wmc-light .music-lyric-edit-trigger {
+  background: rgba(0, 0, 0, 0.092);
+  box-shadow: inset 0 0 0 1px rgba(192, 104, 120, 0.1);
+}
+html.wmc-light .music-lyric-edit-trigger:hover {
+  background: rgba(0, 0, 0, 0.138);
+  box-shadow: inset 0 0 0 1px rgba(192, 104, 120, 0.18), 0 8px 18px rgba(15, 15, 20, 0.036);
+}
+html.wmc-light .music-lyric-editor-mask {
+  background: rgba(240, 241, 245, 0.566);
+}
+html.wmc-light .music-lyric-editor-card {
+  border: 1px solid rgba(0, 0, 0, 0.253);
+  background: radial-gradient(circle at top right, rgba(39, 0, 10, 0.58), rgba(39, 0, 10, 0.0) 35%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.96), rgba(11, 5, 7, 0.93));
+  box-shadow: 0 28px 70px rgba(16, 18, 27, 0.117), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+html.wmc-light .music-lyric-editor-close {
+  border: 1px solid rgba(220, 222, 233, 0.188);
+  background: rgba(0, 0, 0, 0.58);
+  box-shadow: 0 8px 18px rgba(26, 31, 44, 0.036);
+}
+html.wmc-light .music-lyric-editor-description {
+  color: rgba(175, 181, 197, 0.76);
+}
+html.wmc-light .music-lyric-editor-field {
+  background: rgba(0, 0, 0, 0.54);
+  border: 1px solid rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 10px 24px rgba(37, 41, 56, 0.023);
+  color: #b9c0d2;
+}
+html.wmc-light .music-lyric-editor-field input[type="color"] {
+  border: 1px solid rgba(209, 213, 224, 0.215);
+  background: rgba(0, 0, 0, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+html.wmc-light .music-lyric-editor-field output {
+  background: rgba(192, 104, 120, 0.1);
+}
+html.wmc-light .music-playlist-detail-back {
+  background: rgba(0, 0, 0, 0.057);
+}
+html.wmc-light .music-playlist-detail-track {
+  background: rgba(0, 0, 0, 0.04);
+}
+html.wmc-light #scene-discover .collage-frame .collage-song-title {
+  color: #9a9fa8;
+}
+html.wmc-light #scene-discover .collage-frame .hero-lyric-line {
+  color: #3e434d;
+}
+html.wmc-light #scene-discover .collage-frame .hero-lyric-line.active {
+  color: #686f7a;
+}
+html.wmc-light #profileAvatar:focus-visible {
+  outline: 2px solid rgba(0, 0, 0, 0.85);
+}
+html.wmc-light #wmcMusicAvatarChooser {
+  background: rgba(245, 246, 250, 0.728);
+}
+html.wmc-light #wmcMusicAvatarChooser .wmc-music-avatar-glass {
+  border: 1px solid rgba(0, 0, 0, 0.345);
+  background: linear-gradient(145deg,rgba(0, 0, 0, 0.287),rgba(0, 0, 0, 0.092));
+  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.113),inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  color: #000000;
+}
+html.wmc-light #wmcMusicAvatarChooser .wmc-music-avatar-action {
+  border: 1px solid rgba(0, 0, 0, 0.287);
+  background: rgba(0, 0, 0, 0.161);
+  color: #000000;
+}
+html.wmc-light #wmcMusicAvatarChooser .wmc-music-avatar-action:active {
+  background: rgba(0, 0, 0, 0.276);
+}
+html.wmc-light #wmcMusicAvatarChooser .wmc-music-avatar-choice {
+  border: 1px solid rgba(0, 0, 0, 0.253);
+  background: rgba(0, 0, 0, 0.127);
+}
+html.wmc-light #wmcMusicAvatarChooser .wmc-music-avatar-dismiss {
+  background: rgba(0, 0, 0, 0.86);
+  color: #c6c5cc;
+}
+html.wmc-light #wmcMusicAvatarChooser .wmc-music-avatar-status {
+  color: rgba(0, 0, 0, 0.82);
+}
+
+/* 浅色主题：整体底色与背景图 */
+html.wmc-light, html.wmc-light body { background: #f4f4f6 !important; color: #1d1e22; }
+html.wmc-light body { background-image: none !important; }
+html.wmc-light body::before { background: rgba(244, 244, 246, 0.6) !important; }
+html.wmc-light img { filter: none; }
+
+/* @@MANUAL@@ */

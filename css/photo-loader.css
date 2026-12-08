@@ -11,8 +11,8 @@
    如果你的字体文件放在别处，改这一行的路径就行。 */
 @font-face{
   font-family: 'EditedFont';
-  src: url('../otf/edited_font.ttf') format('truetype');
-  font-display: block;
+  src: url('../otf/edited_font.woff2') format('woff2'), url('../otf/edited_font.ttf') format('truetype');
+  font-display: swap;
 }
 
 .pl-overlay{

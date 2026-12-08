@@ -6,7 +6,7 @@
   'use strict';
   if (window.__whateverUpdatesStarted) return;
   window.__whateverUpdatesStarted = true;
-  const PAGE_VERSION = '42.1.10';
+  const PAGE_VERSION = '42.2.0';
   const VERSION_KEY = 'whatever_app_version';
   const CHECK_INTERVAL_MS = 10 * 1000;
   const MAX_CHECK_MS = 10000;

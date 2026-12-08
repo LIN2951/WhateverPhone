@@ -154,24 +154,114 @@ const searchInput = document.getElementById('searchInput');
 const vinylCabinet = document.getElementById('vinylCabinet');
 const dockVinylAvatar = document.getElementById('dockVinylAvatar');
 
-async function fetchWithFallback(pathAndQuery) {
-    let lastError = null;
-    for (const base of API_BASES) {
-        try {
-            const url = `${base}${pathAndQuery}`;
-            const ctrl = new AbortController();
-            const tid = setTimeout(() => ctrl.abort(), 15000);
-            const res = await fetch(url, { signal: ctrl.signal });
-            clearTimeout(tid);
-            if (res.ok) {
-                const data = await res.json();
-                if (data) return data;
-            }
-        } catch (e) {
-            lastError = e;
-        }
+/* 接口加速：
+   1. 记住上次最快的节点，优先请求它；
+   2. 900ms 内没回应就同时向其它节点发请求，谁先成功用谁（不再一个个排队等 15 秒）；
+   3. 歌单 / 歌词 / 歌曲详情等只读结果做内存 + 本地缓存，重复打开秒出。 */
+const API_PREF_KEY = 'wmc_music_api_pref';
+const API_CACHE_KEY = 'wmc_music_api_cache_v1';
+const apiMemCache = new Map();
+function apiCacheTTL(path) {
+    if (/cookie=|\/login\/|\/user\/|[?&]timestamp=|[?&]t=\d/.test(path)) return 0;
+    if (path.startsWith('/song/url')) return 8 * 60 * 1000;
+    if (path.startsWith('/lyric')) return 7 * 24 * 3600 * 1000;
+    if (path.startsWith('/song/detail')) return 24 * 3600 * 1000;
+    if (path.startsWith('/playlist/detail')) return 30 * 60 * 1000;
+    if (path.startsWith('/cloudsearch')) return 30 * 60 * 1000;
+    if (path.startsWith('/comment/')) return 5 * 60 * 1000;
+    return 0;
+}
+function apiCacheRead(path) {
+    const hit = apiMemCache.get(path);
+    if (hit && hit.exp > Date.now()) return hit.data;
+    if (path.startsWith('/song/url') || path.startsWith('/comment/')) return null;
+    try {
+        const store = JSON.parse(localStorage.getItem(API_CACHE_KEY) || '{}');
+        const v = store[path];
+        if (v && v.exp > Date.now()) { apiMemCache.set(path, v); return v.data; }
+    } catch (_) {}
+    return null;
+}
+function apiCacheWrite(path, data) {
+    const ttl = apiCacheTTL(path);
+    if (!ttl) return;
+    const entry = { exp: Date.now() + ttl, data };
+    apiMemCache.set(path, entry);
+    if (path.startsWith('/song/url') || path.startsWith('/comment/')) return;
+    try {
+        const store = JSON.parse(localStorage.getItem(API_CACHE_KEY) || '{}');
+        store[path] = entry;
+        const keys = Object.keys(store);
+        // 只保留最近 60 条，避免占满存储
+        if (keys.length > 60) keys.sort((a, b) => store[a].exp - store[b].exp).slice(0, keys.length - 60).forEach(k => delete store[k]);
+        localStorage.setItem(API_CACHE_KEY, JSON.stringify(store));
+    } catch (_) {}
+}
+function apiOrderedBases() {
+    let pref = '';
+    try { pref = localStorage.getItem(API_PREF_KEY) || ''; } catch (_) {}
+    return pref && API_BASES.includes(pref) ? [pref, ...API_BASES.filter(b => b !== pref)] : API_BASES.slice();
+}
+const apiInflight = new Map();
+async function fetchWithFallback(pathAndQuery, opts) {
+    const useCache = !(opts && opts.noCache);
+    if (useCache) {
+        const cached = apiCacheRead(pathAndQuery);
+        if (cached) return cached;
+        if (apiInflight.has(pathAndQuery)) return apiInflight.get(pathAndQuery);
     }
-    throw lastError || new Error('All API nodes failed');
+    const job = new Promise((resolve, reject) => {
+        const bases = apiOrderedBases();
+        const controllers = [];
+        let done = false, failed = 0, started = 0, lastError = null;
+        const timers = [];
+        const finish = () => { done = true; timers.forEach(clearTimeout); controllers.forEach(c => { try { c.abort(); } catch (_) {} }); };
+        const tryBase = (base) => {
+            if (done) return;
+            started++;
+            const ctrl = new AbortController();
+            controllers.push(ctrl);
+            const tid = setTimeout(() => ctrl.abort(), 10000);
+            fetch(`${base}${pathAndQuery}`, { signal: ctrl.signal })
+                .then(res => { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); })
+                .then(data => {
+                    clearTimeout(tid);
+                    if (done || !data) throw new Error('empty');
+                    finish();
+                    try { localStorage.setItem(API_PREF_KEY, base); } catch (_) {}
+                    if (useCache) apiCacheWrite(pathAndQuery, data);
+                    resolve(data);
+                })
+                .catch(err => {
+                    clearTimeout(tid);
+                    if (done) return;
+                    lastError = err; failed++;
+                    // 当前节点失败，马上启动下一个
+                    if (started < bases.length) tryBase(bases[started]);
+                    else if (failed >= bases.length) { finish(); reject(lastError || new Error('All API nodes failed')); }
+                });
+        };
+        tryBase(bases[0]);
+        // 对冲请求：首个节点慢于 900ms 就并行请求第二个，再慢就全部放出
+        timers.push(setTimeout(() => { if (!done && started < bases.length) tryBase(bases[started]); }, 900));
+        timers.push(setTimeout(() => { while (!done && started < bases.length) tryBase(bases[started]); }, 2500));
+    });
+    if (useCache) {
+        apiInflight.set(pathAndQuery, job);
+        job.finally(() => apiInflight.delete(pathAndQuery)).catch(() => {});
+    }
+    return job;
+}
+/* 预取下一首的播放地址与歌词，切歌几乎无等待 */
+function prefetchUpcomingTrack(idx) {
+    try {
+        const next = currentTrackList[(idx + 1) % currentTrackList.length];
+        if (!next || !next.id) return;
+        setTimeout(() => {
+            fetchWithFallback(`/song/url?id=${next.id}`).catch(() => {});
+            fetchWithFallback(`/lyric?id=${encodeURIComponent(next.id)}`).catch(() => {});
+        }, 4000);
+    } catch (_) {}
 }
 
 function formatDuration(ms) {
@@ -321,13 +411,49 @@ function playHotTrackIndex(index) {
     playTrackIndex(index);
 }
 
-async function fetchHotSongs() {
+async function fetchHotSongs(force) {
+    if (force === true) return fetchHotSongsNetwork(false);
+    // 先用上次缓存的热歌榜秒开，再后台刷新
+    try {
+        const cachedHot = JSON.parse(localStorage.getItem('wmc_music_hot_v1') || 'null');
+        if (cachedHot && Array.isArray(cachedHot.list) && cachedHot.list.length && !hotTrackList.length) {
+            hotTrackList = cachedHot.list.slice();
+            if (currentIndex < 0) currentTrackList = hotTrackList.slice();
+            renderVinylCabinet(hotTrackList);
+            renderTracks(currentTrackList);
+            document.getElementById('songCounterLabel').textContent = `${hotTrackList.length} Tracks`;
+            document.getElementById('cabinetCounter').textContent = `${hotTrackList.length} 张唱片`;
+            if (Date.now() - (cachedHot.at || 0) < 30 * 60 * 1000) return;
+            fetchHotSongsNetwork(true);
+            return;
+        }
+    } catch (_) {}
+    return fetchHotSongsNetwork(false);
+}
+async function fetchHotSongsNetwork(silent) {
+    if (silent) {
+        try {
+            const json = await fetchWithFallback('/playlist/detail?id=3778678', { noCache: true });
+            const list = (json && json.playlist && json.playlist.tracks || []).slice(0, 30).map(t => ({
+                id: String(t.id), title: t.name,
+                artist: (t.ar || []).map(a => a.name).join(' / ') || '未知歌手',
+                cover: (t.al && t.al.picUrl) ? t.al.picUrl.replace('http://', 'https://') : DEFAULT_COVER,
+                dt: t.dt
+            }));
+            if (list.length) {
+                localStorage.setItem('wmc_music_hot_v1', JSON.stringify({ at: Date.now(), list }));
+                hotTrackList = list.slice();
+                renderVinylCabinet(hotTrackList);
+            }
+        } catch (_) {}
+        return;
+    }
     vinylCabinet.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-faint); font-size: 11px;">加载网易云热歌中...</div>';
     trackGrid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-faint); font-size: 11px;">加载网易云热歌中...</div>';
     document.getElementById('listBadge').textContent = 'HOT 30';
     document.getElementById('cabinetCounter').textContent = 'HOT 30';
     try {
-        const json = await fetchWithFallback('/playlist/detail?id=3778678');
+        const json = await fetchWithFallback('/playlist/detail?id=3778678', { noCache: true });
 
         if (json && json.playlist && Array.isArray(json.playlist.tracks)) {
             currentTrackList = json.playlist.tracks.slice(0, 30).map(t => ({
@@ -338,6 +464,7 @@ async function fetchHotSongs() {
                 dt: t.dt
             }));
             hotTrackList = currentTrackList.slice();
+            try { localStorage.setItem('wmc_music_hot_v1', JSON.stringify({ at: Date.now(), list: hotTrackList })); } catch (_) {}
             renderVinylCabinet(hotTrackList);
             renderTracks(currentTrackList);
             document.getElementById('songCounterLabel').textContent = `${currentTrackList.length} Tracks`;
@@ -393,6 +520,7 @@ document.getElementById('playingTrackArtist').textContent = track.artist;
     renderTracks(currentTrackList);
 
     try {
+        prefetchUpcomingTrack(idx);
         const urlData = await fetchWithFallback(`/song/url?id=${track.id}`);
         if (urlData && urlData.data && urlData.data[0] && urlData.data[0].url) {
             audio.src = urlData.data[0].url;
@@ -1648,7 +1776,7 @@ function pollQr(session) {
         if (session !== qrState.session) return;
         let d;
         try {
-            d = await fetchWithFallback(`/login/qr/check?key=${encodeURIComponent(qrState.key)}&${ts()}`);
+            d = await fetchWithFallback(`/login/qr/check?key=${encodeURIComponent(qrState.key)}&${ts()}`, { noCache: true });
         } catch (e) {
             if (session === qrState.session) pollQr(session); // 网络抖动继续轮询
             return;

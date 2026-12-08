@@ -1,6 +1,6 @@
 // Whatever · Service Worker：让应用可以被"添加到主屏幕"，并在离线时用缓存打开
 // 每次改了 index.html 或公开资源，把这里的数字 +1，用户端就会收到更新提示
-const APP_VERSION = '42.1.14';
+const APP_VERSION = '42.2.0';
 const CACHE_NAME = 'Whatever-v' + APP_VERSION;
 // 首页缓存用 './' 而不是 './index.html'：Cloudflare 会把 /index.html 308 跳转到 /，
 // 缓存进去的就是"跳转过的响应"，Safari 会拒绝显示
@@ -113,6 +113,19 @@ self.addEventListener('fetch', (event) => {
                 return cached || networkFetch;
             })
         );
+    } else if (/\.(?:js|css|woff2?|ttf|otf|png|jpe?g|gif|webp|svg|wav|mp3)$/i.test(url.pathname)) {
+        // 静态资源：先用缓存秒开，同时后台更新（stale-while-revalidate）
+        // 新版本发布时 APP_VERSION 变化会整体换新缓存，不会一直用旧文件
+        event.respondWith((async () => {
+            const cache = await caches.open(CACHE_NAME);
+            const cached = await cache.match(req);
+            const network = fetch(req).then(res => {
+                if (res && res.ok && res.type === 'basic') cache.put(req, res.clone());
+                return res;
+            }).catch(() => cached);
+            if (cached) { event.waitUntil(network.catch(() => {})); return cached; }
+            return network;
+        })());
     } else {
         // 其他资源网络优先
         event.respondWith(

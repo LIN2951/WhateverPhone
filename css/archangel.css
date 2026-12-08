@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap");
 /* Little Lace（Archangel 工作台）样式：全部限定在 .archangel-app 下面 */
 .archangel-app{position:relative;width:100%;height:100%;overflow:hidden}
 .archangel-app {--ease:cubic-bezier(.22,.61,.36,1);--sw:320px}

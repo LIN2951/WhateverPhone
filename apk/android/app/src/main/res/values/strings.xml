@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Whatever</string>
+    <string name="title_activity_main">Whatever</string>
+    <string name="package_name">com.lin2951.whateverphone</string>
+    <string name="custom_url_scheme">com.lin2951.whateverphone</string>
+</resources>

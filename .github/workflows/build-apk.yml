@@ -1,0 +1,84 @@
+name: 打包安卓 APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'apk/**'
+      - 'js/**'
+      - 'css/**'
+      - 'index.html'
+      - 'assets/**'
+      - 'app-version.json'
+      - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - uses: android-actions/setup-android@v3
+
+      - name: 安装依赖并同步网页资源
+        working-directory: apk
+        run: |
+          npm ci
+          npm run copy-web
+          npx cap sync android
+
+      - name: 编译 APK
+        working-directory: apk/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --stacktrace
+
+      - name: 整理文件
+        id: out
+        run: |
+          VER=$(node -p "require('./app-version.json').version")
+          mkdir -p out
+          cp apk/android/app/build/outputs/apk/release/app-release.apk "out/Whatever-${VER}.apk"
+          echo "ver=${VER}" >> "$GITHUB_OUTPUT"
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Whatever-apk
+          path: out/*.apk
+
+      - name: 发布到 Releases（手机上可直接下载）
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v${{ steps.out.outputs.ver }}-${{ github.run_number }}
+          name: Whatever APK ${{ steps.out.outputs.ver }}（构建 ${{ github.run_number }}）
+          body: 安卓安装包。下载后直接安装；之后的新版本可以覆盖安装，数据不会丢。
+          files: out/*.apk
+
+      - name: 同步一份到 apk-build 分支
+        run: |
+          cd out
+          git init -q
+          git config user.name "github-actions"
+          git config user.email "actions@github.com"
+          git checkout -q -b apk-build
+          git add .
+          git commit -qm "APK ${{ steps.out.outputs.ver }} (run ${{ github.run_number }})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" apk-build

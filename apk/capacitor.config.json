@@ -1,0 +1,12 @@
+{
+  "appId": "com.lin2951.whateverphone",
+  "appName": "Whatever",
+  "webDir": "www",
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#09090b"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

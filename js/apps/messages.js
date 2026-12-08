@@ -7416,6 +7416,8 @@ function persistContacts() {
     CONTACTS.forEach(c => { c.threads = c.threads || {}; c.threads[ACTIVE_ID] = c.msgs; });
     try { localStorage.setItem('whatever_messages_contacts_v1', JSON.stringify(CONTACTS, (k, v) => (k === 'msgs' ? undefined : v))); }
     catch (e) { toast('保存失败：存储空间可能不足'); console.error(e); }
+    // APK 后台通知：交给 js/native-bridge.js 判断是否有新回复（网页里为空操作）
+    try { if (typeof window.WhateverNotifyHook === 'function') window.WhateverNotifyHook(CONTACTS); } catch (_) {}
 }
 
 function migrateContactId(oldId, newId) {

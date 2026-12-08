@@ -1,0 +1,60 @@
+/* ===== 流畅度优化（最后加载，覆盖前面的动画设置） ===== */
+
+/* 应用窗口：独立合成层 + 更短的渐显，点开立刻有反馈 */
+.app-window {
+    will-change: opacity;
+    contain: layout paint style;
+    transition: opacity 0.2s ease-out, visibility 0s linear 0.2s !important;
+}
+.app-window.active {
+    transition: opacity 0.18s ease-out, visibility 0s !important;
+}
+.app-window.settings-fade-mode { transition: opacity 0.2s ease-out !important; }
+
+/* 应用打开后桌面停止绘制：桌面上的毛玻璃小组件不再在应用后面反复重绘 */
+.home-screen {
+    transition: opacity 0.18s ease-out, visibility 0s linear 0s;
+}
+.home-screen.scaled {
+    opacity: 0 !important;
+    visibility: hidden;
+    transition: opacity 0.18s ease-out, visibility 0s linear 0.2s;
+}
+
+/* 滚动区域用 GPU 平滑滚动，减少触摸延迟 */
+.app-content, .app-content * { -webkit-overflow-scrolling: touch; }
+.app-content { overscroll-behavior: contain; }
+button, a, [role="button"], .app-icon { touch-action: manipulation; }
+
+/* 音乐启动占位：点开即显示，不再对着桌面干等 */
+.app-window .app-content > .wmc-music-boot {
+    width: 100%; height: 100%; flex: 1 1 auto; align-self: stretch;
+    display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+    background: #0a0b0e; color: rgba(255,255,255,.62) !important; font-size: 12px !important; letter-spacing: 1px;
+}
+.app-window .app-content > .wmc-music-boot span { display: block !important; }
+.app-window .app-content > .wmc-music-boot i {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.14); border-top-color: rgba(255,255,255,.75);
+    animation: wmcBootSpin .8s linear infinite;
+}
+html.wmc-music-light .app-window .app-content > .wmc-music-boot { background: #f5f5f7; color: rgba(0,0,0,.55) !important; }
+html.wmc-music-light .app-window .app-content > .wmc-music-boot i { border-color: rgba(0,0,0,.1); border-top-color: rgba(0,0,0,.6); }
+@keyframes wmcBootSpin { to { transform: rotate(360deg); } }
+
+/* 左边缘滑动返回的提示箭头 */
+#wpBackHint {
+    position: fixed; left: 0; top: 50%; z-index: 2147483600;
+    width: 40px; height: 40px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(30,30,34,.78); color: #fff;
+    box-shadow: 0 4px 14px rgba(0,0,0,.25);
+    opacity: 0; pointer-events: none;
+    transform: translate(-28px,-50%);
+    transition: opacity .15s ease, background .15s ease;
+}
+#wpBackHint.ready { background: rgba(255,255,255,.95); color: #111; }
+
+@media (prefers-reduced-motion: reduce) {
+    .app-window, .app-window.active, .home-screen, .home-screen.scaled { transition: none !important; }
+}
