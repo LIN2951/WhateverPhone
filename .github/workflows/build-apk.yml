@@ -35,7 +35,11 @@ jobs:
         with:
           node-version: '20'
 
-      - uses: android-actions/setup-android@v3
+      # GitHub 的 ubuntu 机器自带 Android SDK，这里只检查一下
+      - name: 检查 Android SDK
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          ls "$ANDROID_HOME/platforms" "$ANDROID_HOME/build-tools" | tail -20
 
       - name: 安装依赖并同步网页资源
         working-directory: apk
